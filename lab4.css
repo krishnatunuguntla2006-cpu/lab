@@ -1,0 +1,77 @@
+// -----------------------------
+// Global Variables
+// -----------------------------
+$font-primary: 'Poppins', sans-serif;
+$base-spacing: 1rem;
+
+// Color sets for themes
+$light-theme: (
+  bg: #ffffff,
+  text: #222222,
+  primary: #0077ff
+);
+
+$dark-theme: (
+  bg: #1e1e1e,
+  text: #f5f5f5,
+  primary: #4aa8ff
+);
+
+// -----------------------------
+// Mixins
+// -----------------------------
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin section-style {
+  padding: $base-spacing * 2;
+  margin-bottom: $base-spacing * 2;
+  border-radius: 8px;
+}
+
+// -----------------------------
+// CSS Custom Properties for Themes
+// -----------------------------
+:root {
+  --bg-color: map-get($light-theme, bg);
+  --text-color: map-get($light-theme, text);
+  --primary-color: map-get($light-theme, primary);
+}
+
+.dark-theme {
+  --bg-color: map-get($dark-theme, bg);
+  --text-color: map-get($dark-theme, text);
+  --primary-color: map-get($dark-theme, primary);
+}
+
+// -----------------------------
+// Base Styles
+// -----------------------------
+body {
+  font-family: $font-primary;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: 0.3s ease;
+
+  header {
+    @include flex-center;
+    background: var(--primary-color);
+    color: white;
+    height: 60px;
+  }
+}
+
+// -----------------------------
+// Sections using nesting & mixins
+// -----------------------------
+.section {
+  @include section-style;
+  background: rgba(0, 0, 0, 0.05);
+
+  h2 {
+    margin-bottom: $base-spacing;
+  }
+}

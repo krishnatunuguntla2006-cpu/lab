@@ -1,0 +1,50 @@
+/* styles.css - Experiment 7 Dynamic Book List */
+
+:root{
+  --bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --muted: #6c757d;
+  --accent: #0d6efd;
+}
+
+body{
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+h2{
+  color: #343a40;
+}
+
+.book-card{
+  border-radius: 10px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: var(--card-bg);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.book-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.card-title{
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.card-text{
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.btn-buy{
+  background: linear-gradient(90deg, var(--accent), #4aa8ff);
+  color: white;
+  border: none;
+}
+
+/* responsive tweaks */
+@media (max-width: 576px){
+  .book-card{ padding: 12px; }
+}

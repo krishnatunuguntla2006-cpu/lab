@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Experiment 6 – Conditional Greetings</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+}
+input {
+  padding: 10px;
+  margin: 10px;
+  width: 250px;
+  font-size: 1rem;
+}
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+#message {
+  opacity: 0;
+  transition: opacity 0.8s ease-in;
+  font-size: 1.5rem;
+  margin-top: 20px;
+}
+.show {
+  opacity: 1;
+  animation: pop 0.6s ease;
+}
+@keyframes pop {
+  0% { transform: scale(0.8); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+<h2>Personalized Greeting</h2>
+<input id="username" type="text" placeholder="Enter your name">
+<input id="mood" type="text" placeholder="Your mood (happy/sad)">
+<button onclick="showGreeting()">Submit</button>
+<div id="message"></div>
+<script>
+function showGreeting() {
+  const name = document.getElementById("username").value;
+  const mood = document.getElementById("mood").value;
+  const msgBox = document.getElementById("message");
+  let hour = new Date().getHours();
+  let greeting = hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
+  msgBox.innerHTML = `${greeting}, ${name}! Glad you're feeling ${mood}.`;
+  msgBox.classList.add("show");
+}
+</script>
+</body>
+</html>
